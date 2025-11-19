@@ -7,9 +7,10 @@ import numpy as np
 model = joblib.load(open('diabetes_rf_model.pkl', 'rb'))
 scaler = joblib.load(open('scaler.pkl', 'rb'))
 
-# Initialize Flask app
+from flask_cors import CORS
+
 app = Flask(__name__)
-CORS(app)  # Allow cross-origin requests
+CORS(app, resources={r"/predict": {"origins": "https://ejie.great-site.net"}})
 
 @app.route('/predict', methods=['POST'])
 def predict():
